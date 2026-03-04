@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Kafe Ceria</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="admin-header">
+    <div class="admin-top">
+      <h1>📋 Pesanan Masuk - Kafe Ceria</h1>
+      <button class="logout-btn" onclick="keluar()">Keluar</button>
+    </div>
+  </header>
+
+  <section class="admin-panel">
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Nama Minuman</th>
+          <th>Harga</th>
+          <th>Waktu Pesan</th>
+        </tr>
+      </thead>
+      <tbody id="order-list"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>© 2025 Kafe Ceria | Halaman Admin</p>
+  </footer>
+
+  <script>
+    // Menampilkan daftar pesanan dari localStorage
+    const orderList = document.getElementById('order-list');
+    const orders = JSON.parse(localStorage.getItem('orders')) || [];
+
+    if (orders.length === 0) {
+      orderList.innerHTML = `<tr><td colspan="4">Belum ada pesanan</td></tr>`;
+    } else {
+      orders.forEach((order, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${order.name}</td>
+          <td>Rp ${order.price.toLocaleString()}</td>
+          <td>${order.time}</td>
+        `;
+        orderList.appendChild(row);
+      });
+    }
+
+    // Fungsi keluar ke halaman utama
+    function keluar() {
+      if (confirm("Apakah Anda yakin ingin keluar dari halaman admin?")) {
+        window.location.href= "kafe saya.html";
+      }
+    }
+  </script>
+</body>
+</html>

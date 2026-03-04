@@ -1,0 +1,210 @@
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #fffaf3;
+  margin: 0;
+  padding: 0;
+  color: #333;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* ===== HEADER ===== */
+header {
+  position: relative;
+  height: 300px;
+  color: white;
+  overflow: hidden;
+}
+
+.header-bg {
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1400&q=80');
+  background-size: cover;
+  background-position: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* ☕ Uap kopi animasi */
+@keyframes steam {
+  0% { transform: translateY(20px); opacity: 0; }
+  50% { opacity: 0.8; }
+  100% { transform: translateY(-50px); opacity: 0; }
+}
+
+.steam {
+  position: absolute;
+  width: 6px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.4);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  animation: steam 3s infinite ease-in-out;
+}
+
+.steam:nth-child(1) { left: 48%; animation-delay: 0s; }
+.steam:nth-child(2) { left: 50%; animation-delay: 1s; }
+.steam:nth-child(3) { left: 52%; animation-delay: 2s; }
+
+.order-btn {
+  margin-top: 15px;
+  padding: 10px 20px;
+  font-size: 1rem;
+  background-color: #d2691e;
+  border: none;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+}
+
+.order-btn:hover {
+  background-color: #b55d1b;
+  transform: scale(1.05);
+}
+
+/* ===== MENU ===== */
+.menu {
+  margin: 40px auto;
+  width: 90%;
+  max-width: 600px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  padding: 25px;
+  animation: fadeUp 1.2s ease;
+}
+
+.drink-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  transition: background 0.3s;
+}
+
+.drink-item:hover {
+  background-color: #fff5e6;
+  transform: scale(1.02);
+}
+
+.price {
+  font-weight: bold;
+  color: #8b4513;
+}
+
+.pesan-btn {
+  background-color: #d2691e;
+  border: none;
+  color: white;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.pesan-btn:hover {
+  background-color: #a55416;
+  transform: scale(1.1);
+}
+
+.admin-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: #8b4513;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.admin-link:hover {
+  color: #b55d1b;
+  text-shadow: 0 0 5px rgba(210,105,30,0.4);
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(1.1); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== ADMIN PAGE ===== */
+.admin-header {
+  background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+    url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1400&q=80');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 30px;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+  animation: fadeIn 1.5s ease;
+}
+
+.admin-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.logout-btn {
+  background-color: #d9534f;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: 0.3s;
+}
+
+.logout-btn:hover {
+  background-color: #c9302c;
+  transform: scale(1.05);
+}
+
+.admin-panel {
+  margin: 30px auto;
+  width: 90%;
+  max-width: 700px;
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+  animation: fadeUp 1.2s ease;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  border-bottom: 1px solid #ddd;
+  padding: 10px;
+}
+
+th {
+  background-color: #f5f0e8;
+  color: #8b4513;
+}
+
+footer {
+  margin-top: 40px;
+  padding: 15px;
+  background-color: #8b4513;
+  color: white;
+  font-size: 0.9rem;
+}
